@@ -28,6 +28,7 @@
     --fl-bg: #F3A73F; --fl-ink: #351A02; --fl-land: #DC8720;
     --sc-bg: #1D3266; --sc-ink: #EEF3FF; --sc-page: #FFFFFF; --sc-text: #1A2136; --sc-bar: #D5DAE6; --sc-mark: #BBD2FF; --sc-dash: #8DB4FF;
     --ta-bg: #F1E8D6; --ta-ink: #24211A; --ta-card: #FFFDF7; --ta-line: #D8CCB4;
+    --li-bg: #007C7C; --li-ink: #FFFFFF; --li-face: #C3C3C3; --li-lit: #FFFFFF; --li-dim: #7E7E7E; --li-text: #000000; --li-title: #0000A0;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -36,6 +37,7 @@
       --fl-bg: #21160B; --fl-ink: #F7B45C; --fl-land: #3D2A17;
       --sc-bg: #14203F; --sc-ink: #DEE8FF; --sc-page: #E9EDF7; --sc-bar: #C3CADB; --sc-mark: #A5C3FF;
       --ta-bg: #25231D; --ta-ink: #F1E8D6; --ta-card: #35322A; --ta-line: #48443A;
+      --li-bg: #062F2F; --li-ink: #A9E3DF; --li-face: #A9ADAD; --li-lit: #D9DCDC; --li-dim: #6A6E6E; --li-title: #14148A;
     }
   }
 
@@ -71,7 +73,7 @@
   .links svg { display: block; width: 32px; height: 32px; fill: currentColor; transition: fill 120ms; }
   .links a:hover svg { fill: var(--name); }
 
-  .panels { flex: 1; display: grid; grid-template-columns: 4fr 5fr 4fr; }
+  .panels { flex: 1; display: grid; grid-template-columns: 5fr 4fr 5fr 4fr; }
   .panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; }
   .panel:focus-visible { outline-offset: -6px; }
   .say { padding: clamp(24px, 2.2vw, 40px) var(--gutter) 28px; }
@@ -106,6 +108,24 @@
   .card { display: block; background: var(--ta-card); border-left: 4px solid var(--c); padding: 10px 10px 12px; margin-bottom: 8px; }
   .calc { --c: #4F8BEA; } .stats { --c: #5DAE50; } .eng { --c: #E8714A; }
 
+  /* The panel is the desktop: its windows sit on the panel colour, with the taskbar along the bottom edge. */
+  .linux { background: var(--li-bg); color: var(--li-ink); }
+  .linux .show { overflow: hidden; font: 12px/1 Verdana, 'DejaVu Sans', sans-serif; color: var(--li-text); }
+  .win, .bar, .bar b { background: var(--li-face); border: 2px solid; border-color: var(--li-lit) var(--li-dim) var(--li-dim) var(--li-lit); }
+  .win { position: absolute; }
+  .win > b { display: block; padding: 5px 6px; background: var(--li-dim); color: #FFFFFF; font-weight: 400; }
+  .term { left: var(--gutter); top: var(--top, 0px); width: 270px; max-width: calc(100% - 2 * var(--gutter)); }
+  .term > b { background: var(--li-title); }
+  .term p { height: 150px; padding: 8px; background: #000000; color: #D8D8D8; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; }
+  .term span { display: block; width: max-content; }
+  .mines { right: 12px; top: calc(var(--top, 0px) + 86px); }
+  .mines svg { display: block; width: 147px; height: 147px; }
+  .mines text { font: 700 15px Verdana, 'DejaVu Sans', sans-serif; text-anchor: middle; }
+  .bar { position: absolute; inset: auto 0 0; display: flex; gap: 4px; padding: 2px; border-width: 2px 0 0; }
+  .bar b { padding: 5px 8px; font-weight: 400; }
+  .bar b:first-child { font-weight: 700; }
+  .bar i { margin-left: auto; padding: 7px 8px; background: #000000; color: #00E000; font-style: normal; }
+
   /* Side by side, the page fills the window exactly: the drawings take whatever height is left.
      Rows are shared across the panels, so the links and drawings line up however long the text runs. */
   @media (min-width: 1081px) {
@@ -113,7 +133,7 @@
     .intro { padding: clamp(20px, 3.4vh, 56px) 0 clamp(24px, 3.6vh, 60px); }
     .links { margin-top: clamp(14px, 2.2vh, 24px); }
     .panels { grid-template-rows: auto minmax(130px, 1fr); }
-    .panel { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+    .panel { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; }
     .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(18px, 2.8vh, 40px); padding-bottom: clamp(16px, 2.6vh, 28px); }
     .say p { margin-bottom: 12px; }
     .say .at { margin-top: auto; }
@@ -132,6 +152,7 @@
     .panel { display: grid; grid-template-columns: 1fr 1fr; }
     .panel .show { margin: 0; height: auto; min-height: 280px; }
     .scholar .show, .tasks .show { padding-top: 28px; }
+    .linux .show { --top: 28px; }
     
   }
   @media (max-width: 720px) {
@@ -141,6 +162,7 @@
     .panel { display: flex; }
     .panel .show { min-height: 0; height: 270px; padding-top: 0; }
     .flights .show { height: 250px; }
+    .linux .show { --top: 0px; }
     .scholar .show { gap: 16px; }
     .paper { padding: 20px 16px 0; font-size: 14px; }
     .outline { padding-top: 40px; font-size: 14px; }
@@ -153,20 +175,25 @@
   .anim h1 span + span { animation-delay: 90ms; }
   .anim .intro { animation: appear 600ms ease-out 350ms backwards paused; }
   .anim .panel { animation: unroll 800ms var(--out) 300ms backwards paused; }
-  .anim .scholar { animation-delay: 390ms; }
+  .anim .linux { animation-delay: 390ms; }
   .anim .tasks { animation-delay: 480ms; }
+  .anim .flights { animation-delay: 570ms; }
   .anim.go :is(h1 span, .intro, .panel) { animation-play-state: running; }
 
   .anim mark { background: linear-gradient(var(--sc-mark), var(--sc-mark)) no-repeat 0 0 / 100% 100%; animation: highlight 1100ms ease-in-out var(--wait, 0ms) backwards paused; }
   .anim .outline { animation: appear 500ms ease-out calc(var(--wait, 0ms) + 950ms) backwards paused; }
   .anim .card { animation: deal 450ms var(--out) calc(var(--wait, 0ms) + var(--i) * 80ms) backwards paused; }
-  .anim .seen :is(mark, .outline, .card) { animation-play-state: running; }
+  .anim .typed { animation: type 900ms steps(9) calc(var(--wait, 0ms) + 250ms) backwards paused; }
+  .anim .reply { animation: appear 1ms calc(var(--wait, 0ms) + 1300ms) backwards paused; }
+  .anim .mines { animation: appear 1ms calc(var(--wait, 0ms) + 1700ms) backwards paused; }
+  .anim .seen :is(mark, .outline, .card, .typed, .reply, .mines) { animation-play-state: running; }
 
   /* The clip moves against the slide, so the letters come up from behind a fixed line. */
   @keyframes rise { from { transform: translateY(125%); clip-path: inset(-25% -10% 100% -10%); } to { transform: none; clip-path: inset(-25% -10% -25% -10%); } }
   @keyframes appear { from { opacity: 0; } }
   @keyframes unroll { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
   @keyframes highlight { from { background-size: 0% 100%; } }
+  @keyframes type { from { clip-path: inset(0 9ch 0 0); } to { clip-path: inset(0); } }
   @keyframes deal { from { opacity: 0; transform: translateY(-10px); } }
   @media (max-width: 720px) { .anim h1 span { display: block; } }
 </style>
@@ -184,7 +211,7 @@
     <h1><span>Kevin</span> <span>Yuan</span></h1>
     <div class="intro">
       <div class="blurb">
-        <p>I'm a student in Hong Kong who builds software, mostly for studying and research. Each project here began as a tool I needed for my own work.</p>
+        <p>I'm a student in Hong Kong who builds software, mostly for studying and research. Most projects here began as tools I needed for my own work.</p>
       </div>
       <ul class="links">
         <li><a href="https://github.com/notKivon" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
@@ -194,6 +221,48 @@
   </header>
 
   <main class="panels">
+    <a class="panel scholar" href="https://github.com/notKivon/firefox-pdf-reader" target="_blank" rel="noopener">
+      <div class="say">
+        <h2>Scholar Reader</h2>
+        <p>A Firefox and Zen extension that outlines research papers with AI and links each point to its source sentence.</p>
+        <span class="at">See it on GitHub</span>
+      </div>
+      <div class="show" aria-hidden="true">
+        <div class="paper">
+          <i></i><i style="width:82%"></i>
+          <p><mark>We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.</mark></p>
+          <i></i><i></i><i style="width:94%"></i><i></i><i></i><i style="width:88%"></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:91%"></i><i></i><i></i><i style="width:80%"></i><i></i><i></i><i></i><i style="width:60%"></i>
+        </div>
+        <div class="outline"><p>Proposes the Transformer, a simple architecture built only on attention.</p></div>
+      </div>
+    </a>
+
+    <a class="panel linux" href="https://linux.11123334.xyz" target="_blank" rel="noopener">
+      <div class="say">
+        <h2>Linux</h2>
+        <p>An emulator written in Rust that boots a Linux desktop in your browser.</p>
+        <span class="at">Open Linux</span>
+      </div>
+      <div class="show" aria-hidden="true">
+        <div class="win term"><b>xterm</b><p><span class="typed">root@linux:~# uname -sm</span><span class="reply">Linux riscv64<br />root@linux:~#</span></p></div>
+        <div class="win mines"><b>Minesweeper</b><svg viewBox="0 0 168 168"><path fill="var(--li-lit)" d="M120 0h23v23h-23zM144 0h23v23h-23zM144 24h23v23h-23zM144 48h23v23h-23zM144 72h23v23h-23zM144 96h23v23h-23zM0 120h23v23h-23zM24 120h23v23h-23zM120 120h23v23h-23zM144 120h23v23h-23zM0 144h23v23h-23zM24 144h23v23h-23zM120 144h23v23h-23zM144 144h23v23h-23z" /><path fill="var(--li-dim)" d="M143 0v23h-23l2-2h19v-19zM167 0v23h-23l2-2h19v-19zM167 24v23h-23l2-2h19v-19zM167 48v23h-23l2-2h19v-19zM167 72v23h-23l2-2h19v-19zM167 96v23h-23l2-2h19v-19zM23 120v23h-23l2-2h19v-19zM47 120v23h-23l2-2h19v-19zM143 120v23h-23l2-2h19v-19zM167 120v23h-23l2-2h19v-19zM23 144v23h-23l2-2h19v-19zM47 144v23h-23l2-2h19v-19zM143 144v23h-23l2-2h19v-19zM167 144v23h-23l2-2h19v-19z" /><path fill="var(--li-face)" d="M122 2h19v19h-19zM146 2h19v19h-19zM146 26h19v19h-19zM146 50h19v19h-19zM146 74h19v19h-19zM146 98h19v19h-19zM2 122h19v19h-19zM26 122h19v19h-19zM122 122h19v19h-19zM146 122h19v19h-19zM2 146h19v19h-19zM26 146h19v19h-19zM122 146h19v19h-19zM146 146h19v19h-19z" /><g fill="#0000E0"><text x="12" y="113">1</text><text x="36" y="113">1</text><text x="60" y="113">1</text><text x="60" y="137">1</text><text x="60" y="161">1</text><text x="108" y="17">1</text><text x="108" y="41">1</text><text x="108" y="113">1</text><text x="108" y="137">1</text><text x="108" y="161">1</text><text x="132" y="41">1</text><text x="132" y="65">1</text><text x="132" y="89">1</text></g><g fill="#006A00"><text x="132" y="113">2</text></g></svg></div>
+        <div class="bar"><b>Menu</b><b>xterm</b><i>22:15</i></div>
+      </div>
+    </a>
+
+    <a class="panel tasks" href="https://tasks.11123334.xyz" target="_blank" rel="noopener">
+      <div class="say">
+        <h2>Tasks</h2>
+        <p>A kanban board for schoolwork that moves tasks forward as deadlines approach and syncs with your calendar.</p>
+        <span class="at">Open Tasks</span>
+      </div>
+      <div class="show" aria-hidden="true">
+        <div class="lane"><b>Today</b><span class="card calc" style="--i:0">Calculus problem set</span><span class="card eng" style="--i:1">English reading</span></div>
+        <div class="lane"><b>Next school day</b><span class="card stats" style="--i:2">Statistics quiz</span></div>
+        <div class="lane"><b>Later</b><span class="card eng" style="--i:3">English essay</span><span class="card calc" style="--i:4">Calculus test</span><span class="card stats" style="--i:5">Statistics project</span></div>
+      </div>
+    </a>
+
     <a class="panel flights" href="https://flights.11123334.xyz" target="_blank" rel="noopener">
       <div class="say">
         <h2>Flights</h2>
@@ -212,35 +281,6 @@
           <text x="118" y="261">Hong Kong</text>
           <text x="454" y="90" text-anchor="middle">Taipei</text>
         </svg>
-      </div>
-    </a>
-
-    <a class="panel scholar" href="https://github.com/notKivon/firefox-pdf-reader" target="_blank" rel="noopener">
-      <div class="say">
-        <h2>Scholar Reader</h2>
-        <p>A Firefox and Zen extension that outlines research papers with AI and links each point to its source sentence.</p>
-        <span class="at">See it on GitHub</span>
-      </div>
-      <div class="show" aria-hidden="true">
-        <div class="paper">
-          <i></i><i style="width:82%"></i>
-          <p><mark>We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.</mark></p>
-          <i></i><i></i><i style="width:94%"></i><i></i><i></i><i style="width:88%"></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:91%"></i><i></i><i></i><i style="width:80%"></i><i></i><i></i><i></i><i style="width:60%"></i>
-        </div>
-        <div class="outline"><p>Proposes the Transformer, a simple architecture built only on attention.</p></div>
-      </div>
-    </a>
-
-    <a class="panel tasks" href="https://tasks.11123334.xyz" target="_blank" rel="noopener">
-      <div class="say">
-        <h2>Tasks</h2>
-        <p>A kanban board for school work that moves tasks forward as deadlines approach and syncs with your calendar.</p>
-        <span class="at">Open Tasks</span>
-      </div>
-      <div class="show" aria-hidden="true">
-        <div class="lane"><b>Today</b><span class="card calc" style="--i:0">Calculus problem set</span><span class="card eng" style="--i:1">English reading</span></div>
-        <div class="lane"><b>Next school day</b><span class="card stats" style="--i:2">Statistics quiz</span></div>
-        <div class="lane"><b>Later</b><span class="card eng" style="--i:3">English essay</span><span class="card calc" style="--i:4">Calculus test</span><span class="card stats" style="--i:5">Statistics project</span></div>
       </div>
     </a>
   </main>
