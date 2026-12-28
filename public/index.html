@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://11123334.xyz/" />
 <meta property="og:description" content="Kevin Yuan is a student in Hong Kong who builds software, mostly for studying and research." />
 <meta property="og:image" content="https://11123334.xyz/preview.png" />
-<meta property="og:image:alt" content="Kevin Yuan: Flights, Scholar Reader and Tasks" />
+<meta property="og:image:alt" content="Kevin Yuan: Scholar Reader, Gemma Neurons and Linux" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Kevin Yuan</title>
 <meta name="description" content="Kevin Yuan is a student in Hong Kong who builds software, mostly for studying and research." />
@@ -28,6 +28,7 @@
     --fl-bg: #F3A73F; --fl-ink: #351A02; --fl-land: #DC8720;
     --sc-bg: #1D3266; --sc-ink: #EEF3FF; --sc-page: #FFFFFF; --sc-text: #1A2136; --sc-bar: #D5DAE6; --sc-mark: #BBD2FF; --sc-dash: #8DB4FF;
     --ta-bg: #F1E8D6; --ta-ink: #24211A; --ta-card: #FFFDF7; --ta-line: #D8CCB4;
+    --ne-bg: #E3ECEF; --ne-ink: #14272F; --ne-line: #A9BDC6; --ne-concept: #5B86DC; --ne-grammar: #DE8A2C; --ne-format: #3A9F90;
     --li-bg: #007C7C; --li-ink: #FFFFFF; --li-face: #C3C3C3; --li-lit: #FFFFFF; --li-dim: #7E7E7E; --li-text: #000000; --li-title: #0000A0;
   }
   @media (prefers-color-scheme: dark) {
@@ -37,6 +38,7 @@
       --fl-bg: #21160B; --fl-ink: #F7B45C; --fl-land: #3D2A17;
       --sc-bg: #14203F; --sc-ink: #DEE8FF; --sc-page: #E9EDF7; --sc-bar: #C3CADB; --sc-mark: #A5C3FF;
       --ta-bg: #25231D; --ta-ink: #F1E8D6; --ta-card: #35322A; --ta-line: #48443A;
+      --ne-bg: #1A2A32; --ne-ink: #E6EFF2; --ne-line: #40565F; --ne-concept: #5F82CF; --ne-grammar: #C98336; --ne-format: #3A9C8B;
       --li-bg: #062F2F; --li-ink: #A9E3DF; --li-face: #A9ADAD; --li-lit: #D9DCDC; --li-dim: #6A6E6E; --li-title: #14148A;
     }
   }
@@ -44,7 +46,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --gutter: clamp(16px, 2vw, 40px); }
   body {
-    min-height: 100vh; display: flex; flex-direction: column;
     background: var(--ground); color: var(--ink);
     font-family: 'Schibsted Grotesk', system-ui, sans-serif;
     font-size: 17px; line-height: 1.5;
@@ -73,7 +74,9 @@
   .links svg { display: block; width: 32px; height: 32px; fill: currentColor; transition: fill 120ms; }
   .links a:hover svg { fill: var(--name); }
 
-  .panels { flex: 1; display: grid; grid-template-columns: 5fr 4fr 5fr 4fr; }
+  .first { display: flex; flex-direction: column; }
+  .panels { flex: 1; display: grid; grid-template-columns: 7fr 6fr 5fr; }
+  .second { grid-template-columns: 10fr 8fr; }
   .panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; }
   .panel:focus-visible { outline-offset: -6px; }
   .say { padding: clamp(24px, 2.2vw, 40px) var(--gutter) 28px; }
@@ -99,6 +102,14 @@
   .outline { font-size: 15px; line-height: 1.45; padding-top: 50px; }
   .outline p { padding-left: 20px; position: relative; }
   .outline p::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 11px; height: 2px; background: var(--sc-dash); }
+
+  /* A crop of the real map with fewer dots. Like the flight map, it runs past the viewBox to fill the panel. */
+  .neurons { background: var(--ne-bg); color: var(--ne-ink); }
+  .neurons .show { overflow: hidden; }
+  .neurons svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ties { stroke: var(--ne-line); }
+  .dots { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .names { font: 500 16px 'Schibsted Grotesk', sans-serif; text-anchor: middle; fill: currentColor; stroke: var(--ne-bg); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
 
   .tasks { background: var(--ta-bg); color: var(--ta-ink); }
   .tasks .show { display: grid; grid-template-columns: repeat(3, minmax(128px, 1fr)); gap: 10px; padding: 0 0 0 var(--gutter); }
@@ -126,13 +137,14 @@
   .bar b:first-child { font-weight: 700; }
   .bar i { margin-left: auto; padding: 7px 8px; background: #000000; color: #00E000; font-style: normal; }
 
-  /* Side by side, the page fills the window exactly: the drawings take whatever height is left.
+  /* Side by side, the first row stops just short of the bottom of the window, so the second shows there.
      Rows are shared across the panels, so the links and drawings line up however long the text runs. */
   @media (min-width: 1081px) {
-    body { min-height: 100svh; }
+    .first { min-height: calc(100svh - 64px); }
     .intro { padding: clamp(20px, 3.4vh, 56px) 0 clamp(24px, 3.6vh, 60px); }
     .links { margin-top: clamp(14px, 2.2vh, 24px); }
-    .panels { grid-template-rows: auto minmax(130px, 1fr); }
+    .panels { grid-template-rows: auto minmax(200px, 1fr); }
+    .second { grid-template-rows: auto clamp(260px, 21vw, 400px); }
     .panel { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; }
     .say { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(18px, 2.8vh, 40px); padding-bottom: clamp(16px, 2.6vh, 28px); }
     .say p { margin-bottom: 12px; }
@@ -175,24 +187,29 @@
   .anim h1 span + span { animation-delay: 90ms; }
   .anim .intro { animation: appear 600ms ease-out 350ms backwards paused; }
   .anim .panel { animation: unroll 800ms var(--out) 300ms backwards paused; }
-  .anim .linux { animation-delay: 390ms; }
-  .anim .tasks { animation-delay: 480ms; }
-  .anim .flights { animation-delay: 570ms; }
+  .anim .neurons { animation-delay: 390ms; }
+  .anim .linux { animation-delay: 480ms; }
+  .anim .tasks { animation-delay: 570ms; }
+  .anim .flights { animation-delay: 660ms; }
   .anim.go :is(h1 span, .intro, .panel) { animation-play-state: running; }
 
   .anim mark { background: linear-gradient(var(--sc-mark), var(--sc-mark)) no-repeat 0 0 / 100% 100%; animation: highlight 1100ms ease-in-out var(--wait, 0ms) backwards paused; }
   .anim .outline { animation: appear 500ms ease-out calc(var(--wait, 0ms) + 950ms) backwards paused; }
+  .anim .dots { animation: spread 1400ms ease-in-out var(--wait, 0ms) backwards paused; }
+  .anim .ties { animation: appear 700ms ease-out calc(var(--wait, 0ms) + 1000ms) backwards paused; }
+  .anim .names { animation: appear 500ms ease-out calc(var(--wait, 0ms) + 1300ms) backwards paused; }
   .anim .card { animation: deal 450ms var(--out) calc(var(--wait, 0ms) + var(--i) * 80ms) backwards paused; }
   .anim .typed { animation: type 900ms steps(9) calc(var(--wait, 0ms) + 250ms) backwards paused; }
   .anim .reply { animation: appear 1ms calc(var(--wait, 0ms) + 1300ms) backwards paused; }
   .anim .mines { animation: appear 1ms calc(var(--wait, 0ms) + 1700ms) backwards paused; }
-  .anim .seen :is(mark, .outline, .card, .typed, .reply, .mines) { animation-play-state: running; }
+  .anim .seen :is(mark, .outline, .dots, .ties, .names, .card, .typed, .reply, .mines) { animation-play-state: running; }
 
   /* The clip moves against the slide, so the letters come up from behind a fixed line. */
   @keyframes rise { from { transform: translateY(125%); clip-path: inset(-25% -10% 100% -10%); } to { transform: none; clip-path: inset(-25% -10% -25% -10%); } }
   @keyframes appear { from { opacity: 0; } }
   @keyframes unroll { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
   @keyframes highlight { from { background-size: 0% 100%; } }
+  @keyframes spread { from { clip-path: circle(0); } to { clip-path: circle(75%); } }
   @keyframes type { from { clip-path: inset(0 9ch 0 0); } to { clip-path: inset(0); } }
   @keyframes deal { from { opacity: 0; transform: translateY(-10px); } }
   @media (max-width: 720px) { .anim h1 span { display: block; } }
@@ -207,6 +224,8 @@
   ╚══════════════════════════════════════════════════════╝
 -->
 <body>
+<main>
+  <div class="first">
   <header>
     <h1><span>Kevin</span> <span>Yuan</span></h1>
     <div class="intro">
@@ -220,7 +239,7 @@
     </div>
   </header>
 
-  <main class="panels">
+  <div class="panels">
     <a class="panel scholar" href="https://github.com/notKivon/firefox-pdf-reader" target="_blank" rel="noopener">
       <div class="say">
         <h2>Scholar Reader</h2>
@@ -237,6 +256,21 @@
       </div>
     </a>
 
+    <a class="panel neurons" href="https://neurons.11123334.xyz" target="_blank" rel="noopener">
+      <div class="say">
+        <h2>Gemma Neurons</h2>
+        <p>Explore 6,256 patterns Gemma 4 E2B responds to. Adjust them in a local chat.</p>
+        <span class="at">Open the map</span>
+      </div>
+      <div class="show" aria-hidden="true">
+        <svg viewBox="0 0 480 210">
+          <path class="ties" d="M286 129L265 -13M172 -165L385 -75M172 -165L286 -126M172 -165L11 -35M172 -165L70 27M475 280L503 175M-91 -93L11 -35M-91 -93L-141 94M-91 -93L-52 115M-91 -93L7 47M251 381L87 249M162 55L115 -55M162 55L286 -126M162 55L7 47M54 129L115 -55M265 -13L286 -126M-24 220L-25 422M-24 220L7 47M115 -55L7 47M424 115L503 175M424 115L593 19M544 -65L461 3M544 -65L526 82M87 249L159 168M626 401L479 465M-61 325L55 457M43 356L146 337M520 388L577 319M581 229L526 82M581 229L574 148M526 82L366 28M526 82L574 148M-72 22L11 -35M-72 22L-141 94M-72 22L-108 174M11 -35L-141 94M11 -35L-52 115M11 -35L70 27M148 436L-25 422M330 460L559 474M-52 115L7 47M503 175L574 148M-123 251L-108 174M-25 422L-101 408M577 319L574 148M-108 174L70 27M-108 174L7 47" />
+          <g class="dots"><path stroke="var(--ne-concept)" d="M-75 324h0m19-77h0m1-20h0m3 196h0m11-214h0m1 122h0m7-137h0m0 57h0m20-41h0m10 30h0m5-39h0m8 32h0m9-135h0m3 252h0m26 77h0m1-333h0m2 158h0m4-83h0m1 100h0m6-30h0m1 118h0m5-202h0m3-64h0m3 181h0m1-324h0m2 262h0m3-283h0m0 320h0m7-15h0m3-260h0m4-23h0m2-16h0m2 277h0m1 58h0m2-25h0m6-18h0m1-250h0m6 276h0m2-332h0m4 407h0m6-170h0m2 31h0m2 156h0m3-173h0m0 198h0m0 40h0m2-433h0m5 175h0m0 49h0m7-188h0m0 360h0m1 32h0m1-229h0m4-39h0m3 26h0m0 190h0m4-164h0m1 127h0m6 94h0m1-206h0m1-66h0m2 27h0m8 164h0m0 94h0m2-271h0m1 118h0m6 14h0m4-42h0m5 14h0m8 32h0m3-16h0m1 129h0m3-44h0m2 17h0m1-119h0m4 162h0m1-194h0m4 176h0m1-101h0m1-56h0m0 39h0m1-305h0m0 367h0m1-220h0m1 262h0m4-19h0m3 58h0m1-409h0m0 81h0m1-104h0m1-33h0m0 392h0m1 50h0m1-113h0m2-66h0m4-50h0m1-193h0m3 406h0m1-436h0m2 460h0m1-379h0m0 204h0m0 16h0m1 41h0m1-276h0m4 350h0m3-387h0m2-16h0m0 387h0m1-191h0m0 265h0m2-579h0m1 409h0m1-244h0m1 398h0m1-19h0m2-17h0m3-342h0m0 158h0m2 168h0m1-384h0m0 133h0m4 56h0m3-159h0m2 390h0m1-439h0m1 420h0m7-277h0m0 197h0m0 16h0m3-313h0m1 281h0m6-202h0m1-92h0m1 203h0m3-283h0m0 393h0m1-206h0m4 182h0m1 50h0m1-150h0m1 86h0m7 52h0m2-222h0m0 247h0m0 96h0m7-409h0m1 275h0m2-257h0m1 224h0m0 81h0m2-191h0m1 158h0m3-30h0m1-374h0m0 146h0m1 382h0m7-178h0m3-236h0m0 17h0m1 296h0m1-442h0m3 394h0m3-322h0m0 337h0m6 83h0m2-357h0m1 170h0m4 92h0m1-331h0m0 265h0m1 193h0m2-368h0m1 325h0m2-480h0m0 417h0m4 81h0m2-445h0m0 81h0m4-121h0m1 287h0m1 36h0m0 129h0m1-147h0m4 167h0m1-421h0m0 468h0m1-507h0m0 171h0m1-155h0m1 463h0m6-204h0m3-46h0m1 268h0m4-486h0m0 279h0m3 151h0m1 42h0m1-391h0m0 375h0m2-393h0m1 274h0m2-112h0m3 140h0m0 128h0m1-396h0m1 222h0m4 30h0m0 89h0m2-392h0m0 340h0m1-322h0m0 405h0m3-312h0m1 62h0m1-112h0m3 257h0m1-41h0m4-231h0m2-46h0m0 305h0m3 28h0m5-271h0m1-36h0m0 326h0m2-64h0m0 29h0m4-55h0m2-264h0m3 197h0m6 107h0m1-121h0m1 169h0m2-83h0m1 18h0m1-186h0m4 222h0m0 118h0m1-412h0m0 369h0m2 19h0m1-302h0m2 184h0m0 44h0m2-145h0m3 76h0m2 158h0m1-105h0m0 60h0m3-414h0m1 442h0m1-465h0m0 232h0m1-49h0m3 156h0m1-353h0m1 370h0m1-110h0m0 255h0m2-48h0m4-435h0m0 420h0m1-405h0m1 434h0m5 16h0m1-480h0m6 441h0m1-396h0m1-63h0m2 150h0m1 340h0m5-295h0m2-28h0m0 254h0m0 56h0m1-232h0m0 154h0m2-62h0m1-24h0m2-310h0m1 41h0m0 187h0m3-169h0m1 370h0m1-407h0m0 93h0m0 234h0m1-92h0m0 37h0m4 34h0m1-227h0m0 27h0" /><path stroke="var(--ne-grammar)" d="M-81 396h0m13-456h0m0 410h0m6-139h0m3 119h0m4-206h0m11 166h0m7-149h0m3 264h0m3 16h0m3-188h0m12 22h0m7 160h0m16-197h0m24-48h0m3 166h0m6-14h0m5 37h0m5-25h0m0 44h0m11-275h0m3 328h0m4-206h0m21 59h0m12-372h0m11 33h0m6 322h0m11 161h0m12-120h0m2-376h0m2 400h0m6 94h0m36-243h0m24 53h0m27 33h0m22-2h0m8-96h0m29 16h0m8-223h0m1 204h0m24-67h0m98-23h0m18 302h0m36-186h0m40-9h0" /><path stroke="var(--ne-format)" d="M-89 181h0m2-15h0m1-278h0m0 39h0m0 16h0m1 362h0m0 35h0m2-330h0m1-142h0m0 120h0m2 43h0m1 388h0m1-516h0m2 149h0m1 239h0m1-157h0m2-213h0m0 179h0m1 17h0m2-117h0m1-109h0m3 413h0m3-265h0m2 251h0m3-410h0m0 35h0m3-17h0m0 248h0m0 213h0m1-259h0m5-78h0m1 284h0m5-389h0m0 87h0m5 88h0m1 254h0m2-234h0m3 15h0m1 176h0m5 14h0m6-366h0m0 234h0m2 215h0m8-422h0m2 70h0m2-104h0m3 119h0m1-101h0m1 69h0m3-32h0m1 365h0m1-16h0m6-415h0m0 17h0m0 384h0m4-305h0m1-65h0m3 16h0m0 77h0m5-63h0m0 385h0m3-335h0m1-96h0m7 32h0m6 173h0m2-197h0m3 437h0m5-376h0m5 26h0m11 212h0m2 83h0m2-300h0m3 333h0m8-350h0m4 240h0m33 93h0m3-324h0m0 202h0m4-397h0m0 16h0m2 81h0m6 25h0m1-145h0m2 55h0m0 44h0m3-80h0m1 259h0m6-241h0m1 115h0m1 66h0m6-150h0m2-63h0m0 130h0m1-146h0m4 296h0m1-260h0m0 173h0m5 354h0m2-280h0m1-221h0m1 20h0m1-64h0m0 525h0m3-314h0m5-229h0m1 214h0m2-175h0m2 34h0m4 290h0m3-374h0m2 64h0m0 173h0m8-204h0m0 16h0m4-37h0m4 56h0m9-25h0m33 29h0m1 134h0m2-101h0m3 189h0m6-211h0m7 117h0m1-104h0m2 57h0m5 136h0m1-177h0m1-49h0m11-15h0m0 27h0m0 114h0m4 34h0m1-108h0m1-19h0m10-31h0m11 17h0m29 50h0m0 79h0m11-52h0m9-14h0m0 379h0m2-254h0m2-150h0m1 87h0m1 265h0m10-254h0m2-90h0m57 89h0m35 7h0m3-26h0m2 319h0m5-128h0m8 23h0m7-16h0m2-134h0m13 32h0m4-25h0m12 39h0m3-24h0m5-129h0" /></g>
+          <g class="names"><text x="162" y="51">Academic<tspan x="162" dy="18">references</tspan></text><text x="286" y="125">Religion and<tspan x="286" dy="18">scripture</tspan></text><text x="54" y="125">Interviews<tspan x="54" dy="18">and thanks</tspan></text><text x="424" y="111">Universities<tspan x="424" dy="18">and degrees</tspan></text></g>
+        </svg>
+      </div>
+    </a>
+
     <a class="panel linux" href="https://linux.11123334.xyz" target="_blank" rel="noopener">
       <div class="say">
         <h2>Linux</h2>
@@ -250,6 +284,10 @@
       </div>
     </a>
 
+  </div>
+  </div>
+
+  <div class="panels second">
     <a class="panel tasks" href="https://tasks.11123334.xyz" target="_blank" rel="noopener">
       <div class="say">
         <h2>Tasks</h2>
@@ -283,7 +321,8 @@
         </svg>
       </div>
     </a>
-  </main>
+  </div>
+</main>
 
 <script>
   (() => {
